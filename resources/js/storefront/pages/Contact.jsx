@@ -1,0 +1,6 @@
+import React,{useEffect,useMemo,useState} from 'react';
+import axios from 'axios';
+import {Link,useNavigate,useParams,useSearchParams} from 'react-router-dom';
+import {api,useStore,money,img,ProductGrid,SectionTitle,Loading} from '../shared.jsx';
+function Contact(){const [form,setForm]=useState({}),[message,setMessage]=useState('');const set=(k,v)=>setForm(x=>({...x,[k]:v}));const submit=async e=>{e.preventDefault();try{const r=await api.post('/contact',form);setMessage(r.data.message);setForm({})}catch(x){setMessage(x.response?.data?.message||'Unable to send message.')}};return <div className="o-wrap"><div className="o-pagehead"><h1>Contact Us</h1><p>We would love to hear from you.</p></div><form className="contact-form o-contact" onSubmit={submit}>{message&&<p>{message}</p>}{[['name','Name'],['email','Email'],['subject','Subject']].map(([k,l])=><label className="field" key={k}>{l}<input required={k!=='subject'} type={k==='email'?'email':'text'} value={form[k]||''} onChange={e=>set(k,e.target.value)}/></label>)}<label className="field">Message<textarea required value={form.message||''} onChange={e=>set('message',e.target.value)}/></label><button className="o-btn o-btn--solid">Send Message</button></form></div>}
+export default Contact;
